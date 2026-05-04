@@ -37,13 +37,18 @@ Base.metadata.create_all(bind=db)
 # # envia atraves da sessap
 # session.commit()
 
+
+
 #=====R - Read ===========#
 # lista_usuarios = session.query(Usuario).all()
 
 #busca na tabela usuarios filtrando pelo email, retorna o primeiro registro que encontrar 
 usuario_malu = session.query(Usuario).filter_by(email="vicentinimalu1@gmail.com").first()
 print(usuario_malu.nome)
-
 print(usuario_malu.email)
-
 print(usuario_malu.senha)
+
+#=====R - Read ===========#
+usuario_malu.nome = "Maluzeira"
+session.add(usuario_malu)
+session.commit()
