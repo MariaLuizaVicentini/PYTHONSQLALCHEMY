@@ -29,7 +29,7 @@ Base.metadata.create_all(bind=db)
 
 # CRUD
 
-#=====C - Create ===========#
+#===== C - Create ===========#
 # # criando um registro na tabela usuarios
 # usuario = Usuario(nome="malu", email="vicentinimalu1@gmail.com", senha="123123123")
 # # add obj
@@ -37,9 +37,7 @@ Base.metadata.create_all(bind=db)
 # # envia atraves da sessap
 # session.commit()
 
-
-
-#=====R - Read ===========#
+#===== R - Read ===========#
 # lista_usuarios = session.query(Usuario).all()
 
 #busca na tabela usuarios filtrando pelo email, retorna o primeiro registro que encontrar 
@@ -48,7 +46,11 @@ print(usuario_malu.nome)
 print(usuario_malu.email)
 print(usuario_malu.senha)
 
-#=====R - Read ===========#
-usuario_malu.nome = "Maluzeira"
-session.add(usuario_malu)
+#===== U - Update ===========#
+# usuario_malu.nome = "Maluzeira"
+# session.add(usuario_malu)
+# session.commit()
+
+#======= D - Delete=======#
+session.delete(usuario_malu)
 session.commit()
